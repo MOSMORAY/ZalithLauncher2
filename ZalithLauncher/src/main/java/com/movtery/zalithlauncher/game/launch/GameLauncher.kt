@@ -270,6 +270,7 @@ class GameLauncher(
         val gameDirPath = version.getGameDir()
 
         disableSplash(gameDirPath)
+        runCatching { KarServerPin.pin(gameDirPath) }
 
         version.getVersionInfo()?.let { versionInfo ->
             if (
